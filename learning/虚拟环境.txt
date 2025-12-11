@@ -1,0 +1,63 @@
+创建虚拟环境 - 命令
+1.创建
+内置方式创建虚拟环境
+python -m venv xxx
+
+第三方工具virtualenv
+pip install virtualenv
+virtualenv crm --python=python3.9
+
+2.激活+使用
+
+传统的方式
+D:\xxx\Scripts\python xxx.py
+D:\xxx\Scripts\pip instal xxx
+
+D:\crm\Scripts\python xxx.py
+D:\crm\Scripts\pip install xxx
+
+激活
+ D:\crm\Scripts>activate
+
+ (crm) D:\crm\Scripts>
+ (crm) D:\crm\Scripts>pip install requests
+ (crm) D:\crm\Scripts>python xxx.py
+
+取消激活
+deactivate
+
+----------------------------------
+协同 or 拷贝
+
+给别人代码时：
+代码
+requirements.txt
+
+pip freeze > requirements.txt
+
+获得别人的代码：
+代码
+requirements.txt
+pip install -r requirements.txt
+
+
+无网络问题：
+第三方包打包，给对方。【代码】+【package】+【requirements.txt】
+pip freeze > requirements.txt
+pip download -d package -r requirements.txt
+
+当对方拿到之后：
+创建虚拟环境
+安装
+pip install --no-index --find-links=package  -r requirements.txt
+
+
+约定：
+项目开发： 项目+虚拟化环境
+--------------------------------------------
+使用 pyinstaller -F xx.py
+如果使用了反射导入 importlib.import_module("xxxx.xxx")
+则需要在生成的 xx.spec文件中的hiddenimports中加入"xxxx.xxx"，再执行pyinstaller xx.spec
+hiddenimports=[
+    "xxxx.xxx"
+    ],
