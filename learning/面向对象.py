@@ -3,7 +3,7 @@
 #     # 方法
 #     def send_email(self, to, body):
 #         msg = f"给{to}发送邮件，内容:{body}"
-#         print(msg)
+#         print(msg)·
 # # 创建对象
 # obj = MessageInfo()
 # # 调用方法

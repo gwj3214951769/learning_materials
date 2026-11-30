@@ -106,3 +106,5 @@
 
 text = "nb_%s" % 888
 print(text)  # nb_888
+
+

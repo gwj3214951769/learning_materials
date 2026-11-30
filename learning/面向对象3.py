@@ -12,6 +12,6 @@ class Local(object):
 
 local = Local()
 local.x1 = 123
-print(local.x1)
+print(local.x1)  # 123
 print(local.storage)  # {'x1': 123}
 print(local.__dict__)  # {'storage': {'x1': 123}}
