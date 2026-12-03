@@ -48,3 +48,15 @@ print(p.name)   # report.csv   完整文件名（含后缀）
 print(p.stem)    # report       文件名去掉最后一个后缀
 print(p.suffix)   # .csv         最后一个后缀
 print(p.suffixes)  # ['.csv']       所有后缀列表
+
+
+# Python 3.8 引入：/ 之前的参数只能按位置传，不能按关键字传。
+def f(a, b, /, c, d, *, e):
+    """
+    / 左边 = 纯位置参数
+    * 右边 = 纯关键字参数
+    a, b 在 / 左边 → 只能位置传，写 f(a=1) 会报 TypeError
+    c, d 在 / 和 * 之间 → 位置、关键字都行
+    e 在 * 右边 → 只能关键字传
+    """
+    ...
