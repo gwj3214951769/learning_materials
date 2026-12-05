@@ -88,3 +88,110 @@ message: MessageDict = {
     "content": "Hello",
 }
 print(message)  # {'role': 'user', 'content': 'Hello'}
+
+"""
+from typing import Optional, Union, Any, Callable, Literal, TypeVar
+
+Optional[int]        # int 或 None（= Union[int, None]）
+Union[int, str]      # int 或 str（3.10+ 可写 int | str）
+Any                  # 任意类型（放弃检查）
+Callable[[int, str], bool]   # 接受 (int, str) 返回 bool 的函数
+Literal["r", "w"]    # 只能是这几个字面值之一
+
+
+类型别名（3.12+ 可用 type Point = tuple[float, float] 显式声明别名。）:
+UserId = int
+Point = tuple[float, float]
+Matrix = list[list[float]]
+
+def origin() -> Point:
+    return (0.0, 0.0)
+
+# 高级用法:
+1.前向引用 / 自引用
+# 类引用自己，还没定义完怎么办？用字符串：
+@dataclass
+class Node:
+    value: int
+    next: "Node | None" = None     # 用字符串写前向引用
+或在文件开头加：
+from __future__ import annotations
+这样所有注解都变成字符串，无需引号就能写前向引用，还能延迟求值（3.7+ 支持，3.11 起是推荐做法之一）
+from __future__ import annotations
+@dataclass
+class Node:
+    value: int
+    next: Node | None = None       # 直接写，不用引号
+#-------------------
+2.泛型（TypeVar + Generic）
+from typing import TypeVar, Generic
+
+T = TypeVar("T")
+
+class Box(Generic[T]):
+    def __init__(self, value: T) -> None:
+        self.value = value
+
+    def get(self) -> T:
+        return self.value
+
+Box[int](1).get()       # 类型推断为 int
+
+3.12+ 新语法（PEP 695）：
+class Box[T]:
+    def __init__(self, value: T) -> None:
+        self.value = value
+    def get(self) -> T:
+        return self.value
+#-----------------------------------------
+3.Protocol（结构化子类型，鸭子类型的静态版）
+from typing import Protocol
+
+class Flyer(Protocol):
+    def fly(self) -> None: ...
+
+def take_off(obj: Flyer) -> None:
+    obj.fly()
+
+class Bird:
+    def fly(self) -> None:
+        print("飞")
+
+take_off(Bird())      # 不需要继承，有 fly 方法就行
+#-------------------------------------------
+
+4.TypedDict（带类型的 dict）  
+from typing import TypedDict
+
+class Movie(TypedDict):
+    title: str
+    year: int
+
+m: Movie = {"title": "阿凡达", "year": 2009}   
+# m["year"] = "2009"                          # 静态检查报错
+#-------------------------------------------
+5.Annotated（附加元数据）
+from typing import Annotated
+
+# pydantic / FastAPI 常用
+age: Annotated[int, "must be >= 0"] = 0
+
+# 配合 Field
+from pydantic import Field
+name: Annotated[str, Field(min_length=1, max_length=50)]
+#---------------------------------------------------------
+6.Literal 限定值
+from typing import Literal
+
+def open_file(mode: Literal["r", "w", "a"]) -> None: ...
+
+open_file("r")      # 
+open_file("x")      # 静态检查报错
+"""
+
+#Type hint 是"给工具和人的说明书"，Python 运行时完全不拦你，
+# 但 IDE 补全、mypy 静态检查、dataclass 字段识别、FastAPI/pydantic 运行时校验都靠它。
+# 现代 Python 的标配是：from __future__ import annotations +
+# 小写内置泛型 + X | None + 在 dataclass/pydantic 里把类型当作数据契约。
+
+
