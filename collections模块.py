@@ -98,3 +98,81 @@ typing.NamedTuple 支持类型注解和默认值，是现代推荐写法（相�
 # namedtuple = 不可变、带字段名、可哈希、可解包的轻量元组，适合简单、只读、需当 tuple 处理的数据；
 # dataclass = 功能全、可扩展、可变的类，适合有逻辑、需字段控制、要继承的场景。二者互补，
 # @dataclass(frozen=True) 正好是中间地带。
+
+"""
+Counter 是 Python 标准库 collections 模块中的一个字典子类，
+专门用于计数（统计可哈希对象出现的次数）。它的本质是 {元素: 出现次数} 的字典，但提供了很多便捷方法。
+
+from collections import Counter
+
+# 方式一：从可迭代对象（最常见）
+c1 = Counter(['a', 'b', 'a', 'c', 'a', 'b'])
+# Counter({'a': 3, 'b': 2, 'c': 1})
+
+c2 = Counter("hello")
+# Counter({'l': 2, 'h': 1, 'e': 1, 'o': 1})
+
+# 方式二：从字典
+c3 = Counter({'a': 3, 'b': 2})
+# Counter({'a': 3, 'b': 2})
+
+# 方式三：关键字参数
+c4 = Counter(a=3, b=2, c=1)
+# Counter({'a': 3, 'b': 2, 'c': 1})
+
+# 方式四：空 Counter
+c5 = Counter()
+
+c = Counter("banana")
+# Counter({'a': 3, 'n': 2, 'b': 1})
+
+c['a']           # 3
+c['z']           # 0  ← 注意：不存在的键返回 0，不会报错（关键特性）
+
+most_common([n]) —— 最常见的 n 个元素
+c.most_common(2)   # [('a', 3), ('n', 2)]
+c.most_common()    # 全部，按次数降序
+
+# 更新计数
+c = Counter()
+c.update("aab")        # 从可迭代对象添加
+c.update({'c': 3})     # 从字典添加
+c.update(d=2)          # 关键字
+# Counter({'c': 3, 'a': 2, 'b': 1, 'd': 2})
+c.subtract("a")        # Counter({'c': 3, 'd': 2, 'a': 1, 'b': 1}) 减去计数（允许变负数，但不会删除键）
+
+# elements() —— 按计数展开为迭代器
+c = Counter(a=2, b=1)
+list(c)              # ['a', 'b', 'c', 'd']   字典子类 ->  list(dict) -> [key1,key2,key3,...]
+list(c.elements())     # ['a', 'a', 'b']
+
+# total() —— 所有计数之和（Python 3.10+）
+Counter(a=2, b=3).total()   # 5
+
+# clear()、copy()、del
+c.clear()           # 清空
+del c['a']          # 删除某个键（与普通 dict 一样）
+
+# 运算（Counter 支持集合式运算）
+a = Counter(x=3, y=1)
+b = Counter(x=1, z=2)
+
+a + b     # Counter({'x': 4, 'z': 2, 'y': 1})  计数相加
+a - b     # Counter({'x': 2, 'y': 1})           计数相减（丢弃 ≤0）
+a & b     # Counter({'x': 1})                   取最小（交集）
+a | b     # Counter({'x': 3, 'z': 2, 'y': 1})   取最大（并集）
+
+# 也支持一元运算
++c        # 去掉 ≤0 的项 返回一个新 Counter，原对象不变。
+-c        # 对每个元素的计数取负，然后丢弃取负后 ≤ 0 的项（即只保留原计数 < 0 的项，并翻成正数）。返回一个新 Counter，原对象不变。
+注意：+、- 运算会丢弃计数 ≤ 0 的元素；如需保留，用 subtract()
+"""
+from collections import Counter
+c = Counter()
+c.update("aab")        # 从可迭代对象添加
+c.update({'c': 3})     # 从字典添加
+c.update(d=2)          # 关键字
+print(c.most_common())
+c.subtract("a")
+print(dict(c), type(c))
+print(+c)
