@@ -93,6 +93,8 @@
 # print(res)  # 1
 # res = d.pop('s')
 # print(res)  # KeyError: 's'
+# res = d.pop('s', None)
+# print(res)  # None
 
 # # res = d.popitem()  # 默认删除最后一个
 # # print(res)  # ('c', 3)

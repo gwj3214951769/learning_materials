@@ -7,10 +7,15 @@
 # print(l2)
 
 # 拼接
-# l1 = [1, 2, 'a', 'a']
-# l2 = ['x', 'y', 'a']
-# l3 = l1 + l2
-# print(l3)  # [1, 2, 'a', 'a', 'x', 'y', 'a']
+l1 = [1, 2, 'a', 'a']
+l2 = ['x', 'y', 'a']
+l3 = l1 + l2
+print(l3)  # [1, 2, 'a', 'a', 'x', 'y', 'a']
+l4 = l2  # 共享同一个对象
+# l2 = l2 + ['a', 'b']  # + 是新建一个列表,然后让 a 这个标签改指向新对象
+# print(l2, l4)  # ['x', 'y', 'a', 'a', 'b'] ['x', 'y', 'a']
+l2 += ['*', '$']  # += 对列表是原地修改(等价于 extend),它不改标签,而是在对象本身里追加元素
+print(l2, l4)  # ['x', 'y', 'a', '*', '$'] ['x', 'y', 'a', '*', '$']
 
 
 # 列表相乘
@@ -170,18 +175,18 @@ goods = ["手机", "火车", "跑车", "AK"]
 #         print('输入的数字不在索引范围内')
 
 
-user_list = []
-while True:
-    user = input('user: ').strip()
-    if not user:
-        continue
-    if user.upper() == 'Q':
-        break
-    pwd = input('pwd: ').strip()
-    tmp_li = [user, pwd]
-    user_list.append(tmp_li)
-    print(user_list)
-    if len(user_list) >= 3:
-        print('已经注册了3个用户了，你不能再注册了')
-        break
-print(user_list)
+# user_list = []
+# while True:
+#     user = input('user: ').strip()
+#     if not user:
+#         continue
+#     if user.upper() == 'Q':
+#         break
+#     pwd = input('pwd: ').strip()
+#     tmp_li = [user, pwd]
+#     user_list.append(tmp_li)
+#     print(user_list)
+#     if len(user_list) >= 3:
+#         print('已经注册了3个用户了，你不能再注册了')
+#         break
+# print(user_list)
