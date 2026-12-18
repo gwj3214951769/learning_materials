@@ -187,6 +187,38 @@ def open_file(mode: Literal["r", "w", "a"]) -> None: ...
 
 open_file("r")      # 
 open_file("x")      # 静态检查报错
+
+7.Callable 通常用来标注函数参数、回调函数，以及作为参数传入的函数。
+from typing import Callable
+
+def say_hello():
+    print("你好！")
+
+def execute(func: Callable):
+    func()
+
+execute(say_hello)
+func: Callable表示 func预期接收一个可调用对象
+Callable 可以指定参数和返回值类型
+实际开发中，我们通常不会只写 Callable，而是明确函数的参数和返回值。
+Callable[[参数类型1, 参数类型2], 返回值类型]
+from typing import Callable
+
+def calculate(
+    a: int,
+    b: int,
+    operation: Callable[[int, int], int],
+) -> int:
+    return operation(a, b)
+
+def add(a: int, b: int) -> int:
+    return a + b
+
+def multiply(a: int, b: int) -> int:
+    return a * b
+
+print(calculate(3, 5, add))       # 8
+print(calculate(3, 5, multiply))  # 15
 """
 
 #Type hint 是"给工具和人的说明书"，Python 运行时完全不拦你，
